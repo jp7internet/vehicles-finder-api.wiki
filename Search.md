@@ -1,6 +1,7 @@
-* Example of API call: /vehicles/search?make=fiat&model=argo&color=preto
-* Edit controllers/vehicles_controller.js
+## Introduction
 
+* Example of API call: http://localhost:3000/vehicles/search?make=fiat&model=argo&color=preto
+* Edit controllers/vehicles_controller.js:
 ```js
 ...
 const vehiclesController = {
@@ -16,9 +17,22 @@ Console will show:
     color: 'preto'
 }
 ```
+* Converting slug to ID
+```js
+
+```
+
+
+## Summing it up
 * Edit controllers/vehicles_controller.js
 
 ```js
+const Vehicle = require('../models/vehicle');
+const Make = require('../models/make');
+const Model = require('../models/model');
+const Color = require('../models/color');
+const Version = require('../models/version');
+
 const vehiclesController = {
   search: (req, res, next) => {
     return getCriteria(req.query)
