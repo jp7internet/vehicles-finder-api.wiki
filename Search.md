@@ -31,7 +31,7 @@ const vehiclesController = {
 ...
 ```
 * Building criteria
-```
+```js
 ...
 const vehiclesController = {
   search: (req, res, next) => {
