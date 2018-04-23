@@ -53,7 +53,7 @@ const vehiclesController = {
 ...
 ```
 
-## Summing it up
+## Putting It Together
 * Edit controllers/vehicles_controller.js
 
 ```js
