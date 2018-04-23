@@ -30,8 +30,22 @@ const vehiclesController = {
   },
 ...
 ```
-* Converting slug to ID
+* Building criteria
 ```
+...
+const vehiclesController = {
+  search: (req, res, next) => {
+      const criteria = {}; // empty criteria: any vehicle
+      return Make.findOne({ slug: query.make }) // find a make with this slug
+        .then(make => {
+          criteria.make = make._id; // filter vehicles with this make's _id
+          return Vehicle.find(criteria)
+            .limit(20);
+       })
+       .then(vehicles => res.send(vehicles))
+       .catch(err => next(err));
+  },
+...
 ```
 
 ## Summing it up
