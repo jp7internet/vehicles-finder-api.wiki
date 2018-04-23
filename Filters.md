@@ -24,6 +24,47 @@ filters: (req, res, next) => {
 ...
 ```
 
+* Filter makes to existing vehicles' makes (equivalent to SQL JOIN)
+
+```js
+...
+filters: (req, res, next) => {
+  return Promise.all([
+    findMakesHavingVehicles(),
+    Model.find(),
+    Color.find()
+  ])
+  .then(([makes, models, colors]) => { // array destructuring
+      res.send({ // respond with an object
+        makes,
+        models,
+        colors
+      });
+    })
+}
+...
+function findMakesHavingVehicles() {
+  return Make.aggregate()
+    .lookup({  // similar to SQL JOIN
+      from: 'vehicles',
+      localField: '_id',
+      foreignField: 'make',
+      as: 'vehicles'
+    })
+    .match({ // filtering makes that were assigned to a vehicle
+      vehicles: {
+        $ne: [], // not empty
+      },
+    })
+    .project({ // return only the properties we need
+      slug: 1,
+      name: 1
+    })
+    .sort('name');
+}
+...
+```
+
 
 ## Summing it up
 
