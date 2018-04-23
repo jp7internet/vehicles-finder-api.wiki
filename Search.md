@@ -19,16 +19,14 @@ Console will show:
     color: 'preto'
 }
 ```
-* Retrieving first 20 vehicles
+* Retrieving all vehicles
 ```js
 ...
 const vehiclesController = {
   search: (req, res, next) => {
       const criteria = {}; // empty criteria: any vehicle
       return Vehicle.find(criteria)
-        .limit(20)
-        .then(vehicles => res.send(vehicles))
-        .catch(err => next(err));
+        .then(vehicles => res.send(vehicles));
   },
 ...
 ```
@@ -41,11 +39,9 @@ const vehiclesController = {
       return Make.findOne({ slug: query.make }) // find a make with this slug
         .then(make => {
           criteria.make = make._id; // filter vehicles with this make's _id
-          return Vehicle.find(criteria)
-            .limit(20);
+          return Vehicle.find(criteria);
        })
-       .then(vehicles => res.send(vehicles))
-       .catch(err => next(err));
+       .then(vehicles => res.send(vehicles));
   },
 ...
 ```
