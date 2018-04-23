@@ -9,7 +9,7 @@
 ...
 filters: (req, res, next) => {
   return Promise.all([
-    Make.find(),
+    Make.find(), // no criteria: retrieve all records
     Model.find(),
     Color.find()
   ])
