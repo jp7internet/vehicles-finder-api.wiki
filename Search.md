@@ -17,11 +17,22 @@ Console will show:
     color: 'preto'
 }
 ```
-* Converting slug to ID
+* Retrieving first 20 vehicles
 ```js
-
+...
+const vehiclesController = {
+  search: (req, res, next) => {
+      const criteria = {}; // empty criteria: any vehicle
+      return Vehicle.find(criteria)
+        .limit(20)
+        .then(vehicles => res.send(vehicles))
+        .catch(err => next(err));
+  },
+...
 ```
-
+* Converting slug to ID
+```
+```
 
 ## Summing it up
 * Edit controllers/vehicles_controller.js
