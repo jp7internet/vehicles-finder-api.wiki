@@ -30,9 +30,9 @@ filters: (req, res, next) => {
 ...
 filters: (req, res, next) => {
   return Promise.all([
-    findMakesHavingVehicles(),
-    Model.find(),
-    Color.find()
+    facetAggregate(Make, 'make'),
+    facetAggregate(Model, 'model'),
+    facetAggregate(Color, 'color'),
   ])
   .then(([makes, models, colors]) => { // array destructuring
       res.send({ // respond with an object
@@ -43,12 +43,12 @@ filters: (req, res, next) => {
     })
 }
 ...
-function findMakesHavingVehicles() {
-  return Make.aggregate()
+function facetAggregate(model, foreignField) {
+  return model.aggregate()
     .lookup({  // similar to SQL JOIN
       from: 'vehicles',
       localField: '_id',
-      foreignField: 'make',
+      foreignField: foreignField,
       as: 'vehicles'
     })
     .match({ // filtering makes that were assigned to a vehicle
