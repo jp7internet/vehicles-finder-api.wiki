@@ -23,11 +23,15 @@ Console will show:
 ```js
 const Vehicle = require('../models/vehicle');
 const Make = require('../models/make');
+const Model = require('../models/model');
+const Color = require('../models/color');
+const Version = require('../models/version');
 ...
 const vehiclesController = {
   search: (req, res, next) => {
       const criteria = {}; // empty criteria: any vehicle
       return Vehicle.find(criteria)
+        .populate(['make', 'model', 'version'])
         .then(vehicles => res.send(vehicles));
   },
 ...
