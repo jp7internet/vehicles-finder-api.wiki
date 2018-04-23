@@ -10,8 +10,9 @@
 ```
 const express = require('express');
 const cors = require('cors');
+
 const app = express();
-app.use(cors());
+app.use(cors()); // Allow cross-domain calls to our API
 
 app.get('/', (req, res) => res.send('Hello World!'));
 
