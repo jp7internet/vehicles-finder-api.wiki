@@ -1,6 +1,6 @@
-
-
 * Example of API call: /vehicles/search?make=fiat&model=argo&color=preto
+* Edit controllers/vehicles_controller.js
+
 ```js
 ...
 const vehiclesController = {
