@@ -6,6 +6,7 @@
 
 * Naive query, just return all values:
 ```js
+...
 filters: (req, res, next) => {
   return Promise.all([
     Make.find(),
@@ -20,6 +21,7 @@ filters: (req, res, next) => {
       });
     })
 }
+...
 ```
 
 
