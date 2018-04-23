@@ -1,3 +1,30 @@
+## Introduction
+
+* Example of API call, it will filter by slug, not by _id:
+  * http://localhost:3000/vehicles/filters?make=fiat&model=argo&color=preto
+* API must return only values that exist whithin the current search
+
+* Naive query, just return all values:
+```js
+filters: (req, res, next) => {
+  return Promise.all([
+    Make.find(),
+    Model.find(),
+    Color.find()
+  ])
+  .then(([makes, models, colors]) => { // array destructuring
+      res.send({ // respond with an object
+        makes,
+        models,
+        colors
+      });
+    })
+}
+```
+
+
+## Summing it up
+
 * Edit controllers/vehicles_controller.js
 
 ```js
