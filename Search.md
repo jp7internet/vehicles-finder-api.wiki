@@ -1,7 +1,7 @@
 
 
 * Example of API call: /vehicles/search?make=fiat&model=argo&color=preto
-```
+```js
 ...
 const vehiclesController = {
   search: (req, res, next) => {
