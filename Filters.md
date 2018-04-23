@@ -2,7 +2,6 @@
 
 * Example of API call, it will filter by slug, not by _id:
   * http://localhost:3000/vehicles/filters?make=fiat&model=argo&color=preto
-* API must return only values that exist whithin the current search
 
 * Naive query, just return all values:
 ```js
@@ -24,7 +23,7 @@ filters: (req, res, next) => {
 ...
 ```
 
-* Filter makes to existing vehicles' makes (equivalent to SQL JOIN)
+* Filter only the makes that appear in vehicles (equivalent to a INNER JOIN in SQL)
 
 ```js
 ...
@@ -65,6 +64,81 @@ function facetAggregate(model, foreignField) {
 ...
 ```
 
+## Interaction Between Filters
+
+* Filters affect each other:
+  * Make filters down Model and Color
+  * Model filters down Color
+  * Color filters down Make and Model
+
+* Which is the equivalent of saying:
+  * Make is not filtered by itself or by Model
+  * Model is not filtered by itself
+  * Color is not filtered by itself
+
+
+Modify facetAggregate() to receive criteria for Vehicles:
+
+```diff
+- function facetAggregate(model, foreignField) {
++ function facetAggregate(model, foreignField, criteria) {
++   const vehiclesCriteria = {};
++   for (key in criteria) {
++     vehiclesCriteria['vehicles.'+key] = criteria[key];
++   }
+  return model.aggregate()
+    .lookup({  // similar to SQL JOIN
+      from: 'vehicles',
+      localField: '_id',
+      foreignField: foreignField,
+      as: 'vehicles'
+    })
+    .match({ // filtering makes that were assigned to a vehicle
+      vehicles: {
+        $ne: [], // not empty
+      },
++     ...vehiclesCriteria
+    })
+    .project({ // return only the properties we need
+      slug: 1,
+      name: 1
+    })
+    .sort('name');
+}
+```
+
+Now change the call to pass the applicable subset of criteria:
+
+```js
+...
+  filters: (req, res, next) => {
+    return getCriteria(req.query)
+      .then(criteria => {
+        return Promise.all([
+          facetAggregate(Make, 'make', except(criteria, ['make', 'model'])),
+          facetAggregate(Model, 'model', except(criteria, ['model'])),
+          facetAggregate(Color, 'color', except(criteria, ['color'])),
+        ]);
+      })
+      .then(([makes, models, colors]) => {
+        res.send({
+          makes,
+          models,
+          colors
+        });
+      })
+  }
+...
+// Remove exceptProps from the object
+function except(obj, exceptProps) {
+  const clone = {...obj};
+  for (prop of exceptProps) {
+    delete clone[prop];
+  }
+  return clone;
+}
+...
+```
 
 ## Putting It Together
 
@@ -75,12 +149,11 @@ function facetAggregate(model, foreignField) {
   filters: (req, res, next) => {
     return getCriteria(req.query)
       .then(criteria => {
-        const aggregates = [
+        return Promise.all([
           facetAggregate(Make, 'make', except(criteria, ['make', 'model'])),
           facetAggregate(Model, 'model', except(criteria, ['model'])),
           facetAggregate(Color, 'color', except(criteria, ['color'])),
-        ];
-        return Promise.all(aggregates);
+        ]);
       })
       .then(([makes, models, colors]) => {
         res.send({
