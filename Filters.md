@@ -112,7 +112,7 @@ Pass the applicable subset of criteria:
 ```js
 ...
   filters: (req, res, next) => {
-    return getCriteria(req.query)
+    return getCriteria(req.query) // Reuse criteria builder from "search"
       .then(criteria => {
         return Promise.all([
           facetAggregate(Make, 'make', except(criteria, ['make', 'model'])),
