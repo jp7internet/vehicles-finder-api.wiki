@@ -1,6 +1,8 @@
 ## Introduction
 
-* Example of API call: http://localhost:3000/vehicles/search?make=fiat&model=argo&color=preto
+* Example of API call, it will filter by slug, not by _id: 
+** http://localhost:3000/vehicles/search?make=fiat&model=argo&color=preto
+
 * Edit controllers/vehicles_controller.js:
 ```js
 ...
