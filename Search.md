@@ -1,3 +1,21 @@
+
+
+* Example of API call: /vehicles/search?make=fiat&model=argo&color=preto
+```
+...
+const vehiclesController = {
+  search: (req, res, next) => {
+    console.log(req.query);
+...
+```
+Console will show: 
+```js
+{
+    make: 'fiat',
+    model: 'argo',
+    color: 'preto'
+}
+```
 * Edit controllers/vehicles_controller.js
 
 ```js
