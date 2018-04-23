@@ -45,7 +45,8 @@ const vehiclesController = {
       return Make.findOne({ slug: query.make }) // find a make with this slug
         .then(make => {
           criteria.make = make._id; // filter vehicles with this make's _id
-          return Vehicle.find(criteria);
+          return Vehicle.find(criteria)
+            .populate(['make', 'model', 'version']);
        })
        .then(vehicles => res.send(vehicles));
   },
