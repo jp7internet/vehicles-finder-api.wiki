@@ -4,7 +4,7 @@
 const vehiclesController = {
   search: (req, res, next) => {
 -    res.send('Hello from /vehicles/search');
-+ return getCriteria(req.query)
++    return getCriteria(req.query)
 +       .then(criteria => {
 +         return Vehicle.find(criteria)
 +           .limit(req.query.limit ? parseInt(req.query.limit) : 20) // proper pagination is not included
