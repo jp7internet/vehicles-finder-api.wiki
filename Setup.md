@@ -1,8 +1,6 @@
-## Setup
-
 ```yarn init```
 
-### Install Express & CORS middleware
+## Install Express & CORS middleware
 ```yarn add express cors```
 
 * Edit index.js
