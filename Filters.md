@@ -107,7 +107,7 @@ Modify facetAggregate() to receive criteria for Vehicles:
 }
 ```
 
-Now change the call to pass the applicable subset of criteria:
+Pass the applicable subset of criteria:
 
 ```js
 ...
