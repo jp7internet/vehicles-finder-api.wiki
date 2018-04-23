@@ -21,6 +21,8 @@ Console will show:
 ```
 * Retrieving all vehicles
 ```js
+const Vehicle = require('../models/vehicle');
+const Make = require('../models/make');
 ...
 const vehiclesController = {
   search: (req, res, next) => {
