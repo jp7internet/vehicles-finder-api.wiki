@@ -13,12 +13,8 @@ filters: (req, res, next) => {
     Color.find()
   ])
   .then(([makes, models, colors]) => { // array destructuring
-      res.send({ // respond with an object
-        makes,
-        models,
-        colors
-      });
-    })
+    res.send({ makes, models, colors }); // respond with an object
+  })
 }
 ...
 ```
@@ -34,12 +30,8 @@ filters: (req, res, next) => {
     facetAggregate(Color, 'color'),
   ])
   .then(([makes, models, colors]) => { // array destructuring
-      res.send({ // respond with an object
-        makes,
-        models,
-        colors
-      });
-    })
+    res.send({ makes, models, colors }); // respond with an object
+  })
 }
 ...
 function facetAggregate(model, foreignField) {
@@ -121,11 +113,7 @@ Pass the applicable subset of criteria:
         ]);
       })
       .then(([makes, models, colors]) => {
-        res.send({
-          makes,
-          models,
-          colors
-        });
+        res.send({ makes, models, colors });
       })
   }
 ...
@@ -156,11 +144,7 @@ function except(obj, exceptProps) {
         ]);
       })
       .then(([makes, models, colors]) => {
-        res.send({
-          makes,
-          models,
-          colors
-        });
+        res.send({ makes, models, colors });
       })
       .catch(err => next(err));
   }
