@@ -45,7 +45,7 @@ const vehiclesController = {
   search: (req, res, next) => {
       const criteria = _.pick(req.query, ['make', 'model', 'color']); // won't pick undefined values
       return Vehicle.find(criteria)
-        .populate(['make', 'model'])
+        .populate(['make', 'model', 'color'])
         .then(vehicles => res.send(vehicles));
   },
 ...
@@ -67,7 +67,7 @@ const vehiclesController = {
 
     return Vehicle.find(criteria)
       .limit(parseInt(req.query.limit) || 20) // only a draft for pagination
-      .populate(['make', 'model'])
+      .populate(['make', 'model', 'color'])
       .then(vehicles => res.send(vehicles))
       .catch(err => next(err));
   },
