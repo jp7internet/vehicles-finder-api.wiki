@@ -103,27 +103,16 @@ Pass the applicable subset of criteria:
 ```js
 ...
   filters: (req, res, next) => {
-    return getCriteria(req.query) // Reuse criteria builder from "search"
-      .then(criteria => {
-        return Promise.all([
-          facetAggregate(Make, 'make', except(criteria, ['make', 'model'])),
-          facetAggregate(Model, 'model', except(criteria, ['model'])),
-          facetAggregate(Color, 'color', except(criteria, ['color'])),
-        ]);
-      })
+    const criteria = _.pick(req.query, ['make', 'model', 'color']);
+    return Promise.all([
+        facetAggregate(Make, 'make', _.omit(criteria, ['make', 'model'])),
+        facetAggregate(Model, 'model', _.omit(criteria, ['model'])),
+        facetAggregate(Color, 'color', _.omit(criteria, ['color'])),
+      ])
       .then(([makes, models, colors]) => {
         res.send({ makes, models, colors });
       })
   }
-...
-// Remove exceptProps from the object
-function except(obj, exceptProps) {
-  const clone = {...obj};
-  for (prop of exceptProps) {
-    delete clone[prop];
-  }
-  return clone;
-}
 ...
 ```
 
@@ -134,36 +123,26 @@ function except(obj, exceptProps) {
 ```js
 ...
   filters: (req, res, next) => {
-    return getCriteria(req.query)
-      .then(criteria => {
-        return Promise.all([
-          facetAggregate(Make, 'make', except(criteria, ['make', 'model'])),
-          facetAggregate(Model, 'model', except(criteria, ['model'])),
-          facetAggregate(Color, 'color', except(criteria, ['color'])),
-        ]);
-      })
-      .then(([makes, models, colors]) => {
-        res.send({ makes, models, colors });
-      })
-      .catch(err => next(err));
+    const criteria = _.pick(req.query, ['make', 'model', 'color']);
+    return Promise.all([
+      facetAggregate(Make, 'make', _.omit(criteria, ['make', 'model'])),
+      facetAggregate(Model, 'model', _.omit(criteria, ['model'])),
+      facetAggregate(Color, 'color', _.omit(criteria, ['color'])),
+    ])
+    .then(([makes, models, colors]) => { // array destructuring
+      res.send({ makes, models, colors });
+    })
+    .catch(err => next(err));
   }
 ...
-
-function except(obj, exceptProps) {
-  const clone = {...obj};
-  for (prop of exceptProps) {
-    delete clone[prop];
-  }
-  return clone;
-}
 
 function facetAggregate(model, foreignField, criteria) {
   const vehiclesCriteria = {};
   for (key in criteria) {
-    vehiclesCriteria['vehicles.'+key] = criteria[key];
+    vehiclesCriteria['vehicles.'+key] = mongoose.Types.ObjectId(criteria[key]);
   }
   return model.aggregate()
-    .lookup({
+    .lookup({ // similar to SQL JOIN
       from: 'vehicles',
       localField: '_id',
       foreignField: foreignField,
@@ -175,7 +154,7 @@ function facetAggregate(model, foreignField, criteria) {
       },
       ...vehiclesCriteria
     })
-    .project({
+    .project({ // select returning properties
       slug: 1,
       name: 1
     })
