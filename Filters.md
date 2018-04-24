@@ -69,11 +69,13 @@ function facetAggregate(model, foreignField) {
 Modify facetAggregate() to receive criteria for Vehicles:
 
 ```diff
++ const mongoose = require('mongoose');
+...
 - function facetAggregate(model, foreignField) {
 + function facetAggregate(model, foreignField, criteria) {
 +   const vehiclesCriteria = {};
 +   for (key in criteria) {
-+     vehiclesCriteria['vehicles.'+key] = criteria[key];
++     vehiclesCriteria['vehicles.'+key] = mongoose.Types.ObjectId(criteria[key]);
 +   }
   return model.aggregate()
     .lookup({  // similar to SQL JOIN
