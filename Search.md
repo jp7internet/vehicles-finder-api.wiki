@@ -1,17 +1,5 @@
 ## Introduction
 
-* Example of API call: 
-  * http://localhost:3000/vehicles/search?5ab168607fd0621321b0c80e&model=5ab168607fd0621321b0c80f&color=5ab168607fd0621321b0c811
-
-* Output from console.log(req.query): 
-
-```js
-{
-    make: '5ab168607fd0621321b0c80e',
-    model: '5ab168607fd0621321b0c80f',
-    color: '5ab168607fd0621321b0c811'
-}
-```
 * Retrieving all vehicles
 ```js
 const Vehicle = require('../models/vehicle');
@@ -27,11 +15,26 @@ const vehiclesController = {
   },
 ...
 ```
+
 * Building criteria
 Install Lodash to pick only the filters we defined:
 ```
 yarn add lodash
 ```
+
+* Example of API call: 
+  * http://localhost:3000/vehicles/search?5ab168607fd0621321b0c80e&model=5ab168607fd0621321b0c80f&color=5ab168607fd0621321b0c811
+
+* Output from console.log(req.query): 
+
+```js
+{
+    make: '5ab168607fd0621321b0c80e',
+    model: '5ab168607fd0621321b0c80f',
+    color: '5ab168607fd0621321b0c811'
+}
+```
+
 ```js
 ...
 const _ = require('lodash');
