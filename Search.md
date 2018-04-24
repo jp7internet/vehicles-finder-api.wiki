@@ -1,15 +1,15 @@
 ## Introduction
 
 * Example of API call: 
-  * http://localhost:3000/vehicles/search?make=3bcd3bcdee&model=4bde24b2de&color=1bbc3dec31de
+  * http://localhost:3000/vehicles/search?5ab168607fd0621321b0c80e&model=5ab168607fd0621321b0c80f&color=5ab168607fd0621321b0c811
 
 * Output from console.log(req.query): 
 
 ```js
 {
-    make: '3bcd3bcdee',
-    model: '4bde24b2de',
-    color: '1bbc3dec31de'
+    make: '5ab168607fd0621321b0c80e',
+    model: '5ab168607fd0621321b0c80f',
+    color: '5ab168607fd0621321b0c811'
 }
 ```
 * Retrieving all vehicles
