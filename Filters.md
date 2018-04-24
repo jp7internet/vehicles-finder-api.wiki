@@ -1,8 +1,5 @@
 ## Introduction
 
-* Example of API call, it will filter by slug, not by _id:
-  * http://localhost:3000/vehicles/filters?make=fiat&model=argo&color=preto
-
 * Naive query, just return all values:
 ```js
 ...
