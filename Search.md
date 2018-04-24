@@ -17,9 +17,7 @@ const vehiclesController = {
 ...
 ```
 
-* Building criteria
-
-Install Lodash to pick only the filters we defined:
+* Install Lodash to pick only the filters we defined:
 
 ```
 yarn add lodash
@@ -38,6 +36,7 @@ yarn add lodash
 }
 ```
 
+* Find vehicles with criteria
 ```js
 ...
 const _ = require('lodash');
