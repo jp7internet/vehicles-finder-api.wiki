@@ -24,10 +24,6 @@ const colorSchema = new Schema({
     type: String,
     required: true,
     text: true
-  },
-  slug: {
-    type: String,
-    unique: true
   }
 });
 
@@ -43,10 +39,6 @@ const makeSchema = new Schema({
     type: String,
     required: true,
     text: true
-  },
-  slug: {
-    type: String,
-    unique: true
   }
 });
 
@@ -63,10 +55,6 @@ const modelSchema = new Schema({
     type: String,
     required: true,
     text: true
-  },
-  slug: {
-    type: String,
-    unique: true
   }
 });
 
@@ -83,10 +71,6 @@ const photoSchema = new mongoose.Schema({
 
 const vehicleSchema = new Schema({
   photos: [photoSchema],
-  version: {
-    type: Schema.Types.ObjectId,
-    ref: 'version',
-  },
   model: {
     type: Schema.Types.ObjectId,
     ref: 'model',
@@ -105,21 +89,6 @@ const vehicleSchema = new Schema({
 });
 
 module.exports = mongoose.model('vehicle', vehicleSchema);
-```
-* Add models/version.js
-```js
-const mongoose = require('mongoose');
-const Schema = mongoose.Schema;
-
-const versionSchema = new Schema({
-  name: {
-    type: String,
-    required: true,
-    text: true
-  }
-});
-
-module.exports = mongoose.model('version', versionSchema);
 ```
 
 ##### Next step: [Search](Search)
